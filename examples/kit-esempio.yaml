@@ -1,0 +1,18 @@
+# Kit di sezione per la skill locandine-eventi-esn.
+# Va nella cartella Drive della sezione, es. KIT_LOCANDINE/kit.yaml, con i loghi accanto.
+sezione: ESN Milano-Bicocca
+logo:                         # percorsi relativi a questo file; mai loghi modificati
+  colore: logo-colore.png
+  bianco: logo-bianco.png
+colori: ["#ec008c", "#00aeef", "#2e3192"]   # facoltativo: se manca, i 5 colori ESN
+font:                          # facoltativo: nomi delle famiglie (file .ttf/.otf accanto al kit)
+  titoli: Anton
+  testo: Inter
+stili: null                    # null = tutti; oppure una rosa, es. ["04-rivista", "07-collage-strappato"]
+varieta: ogni-evento           # "serie" = stesso stile ogni volta; "ogni-evento" = cambia
+drive_eventi: ID_CARTELLA_EVENTI_DRIVE   # cartella 01_EVENTI del Drive condiviso
+testi_fissi:
+  instagram: "@esnbicocca"
+  iscrizioni: esnbicocca.it/events
+canva: {}                      # tipo evento -> id template Canva, es. {party: "DAF..."}
+lingua: en-GB

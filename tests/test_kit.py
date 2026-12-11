@@ -1,0 +1,54 @@
+import pytest, yaml
+from conftest import ROOT
+from kit import load_kit, KitError, scegli_stile, registra
+
+ESN = ["#f47b20", "#00aeef", "#ec008c", "#7ac143", "#2e3192"]
+
+def write(tmp_path, **campi):
+    p = tmp_path / "kit.yaml"
+    p.write_text(yaml.safe_dump({"sezione": "Test", **campi}))
+    return p
+
+def test_no_kit_uses_defaults():
+    k = load_kit(None)
+    assert k.colori == ESN and "logo" in k.mancanti and k.lingua == "en-GB" and k.varieta == "ogni-evento"
+
+def test_example_kit_loads():
+    k = load_kit(ROOT / "examples/kit-esempio.yaml")
+    assert k.sezione == "ESN Milano-Bicocca" and k.drive_eventi
+
+def test_bad_colour_rejected(tmp_path):
+    with pytest.raises(KitError, match="colore"):
+        load_kit(write(tmp_path, colori=["rosso"]))
+
+def test_bad_varieta_rejected(tmp_path):
+    with pytest.raises(KitError, match="varieta"):
+        load_kit(write(tmp_path, varieta="a caso"))
+
+def test_partial_kit_lists_missing(tmp_path):
+    k = load_kit(write(tmp_path))
+    assert k.sezione == "Test" and {"logo", "drive_eventi"} <= set(k.mancanti) and k.colori == ESN
+
+def test_logo_paths_relative_to_kit(tmp_path):
+    (tmp_path / "logo.png").write_bytes(b"x")
+    k = load_kit(write(tmp_path, logo={"colore": "logo.png"}))
+    assert k.logo["colore"] == tmp_path / "logo.png" and "logo" not in k.mancanti
+
+def test_ogni_evento_avoids_last_style(tmp_path):
+    s = tmp_path / "storico.json"
+    registra(s, "Language Café", "rivista")
+    assert scegli_stile(load_kit(None), ["rivista", "svizzero"], s)[0] == "svizzero"
+
+def test_serie_keeps_last_style(tmp_path):
+    s = tmp_path / "storico.json"
+    registra(s, "Language Café", "svizzero")
+    k = load_kit(write(tmp_path, varieta="serie"))
+    assert scegli_stile(k, ["rivista", "svizzero"], s)[0] == "svizzero"
+
+def test_kit_style_whitelist(tmp_path):
+    k = load_kit(write(tmp_path, stili=["svizzero"]))
+    assert scegli_stile(k, ["rivista", "svizzero"], tmp_path / "s.json") == ["svizzero"]
+
+def test_whitelist_excludes_all_falls_back(tmp_path):
+    k = load_kit(write(tmp_path, stili=["arco"]))
+    assert scegli_stile(k, ["rivista"], tmp_path / "s.json") == ["arco"]
