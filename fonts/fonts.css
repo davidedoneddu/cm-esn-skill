@@ -1,0 +1,16 @@
+@font-face{font-family:'Anton';src:url('Anton-Regular.ttf');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Archivo Black';src:url('ArchivoBlack-Regular.ttf');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Crimson Text';src:url('CrimsonText-Regular.ttf');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Crimson Text';src:url('CrimsonText-Italic.ttf');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Crimson Text';src:url('CrimsonText-SemiBold.ttf');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Lora';src:url('Lora-Variable.ttf');font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:'Lora';src:url('Lora-Italic-Variable.ttf');font-weight:400 700;font-style:italic;font-display:block}
+@font-face{font-family:'Inter';src:url('Inter-Regular.otf');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Inter';src:url('Inter-Medium.otf');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'Inter';src:url('Inter-SemiBold.otf');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Inter';src:url('Inter-Bold.otf');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Inter';src:url('Inter-ExtraBold.otf');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Inter';src:url('Inter-Black.otf');font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:'Inter Display';src:url('InterDisplay-Bold.otf');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Inter Display';src:url('InterDisplay-ExtraBold.otf');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Inter Display';src:url('InterDisplay-Black.otf');font-weight:900;font-style:normal;font-display:block}
