@@ -23,6 +23,13 @@ JS = """
     if (b.width === 0) continue;
     if (b.left < -1 || b.top < -1 || b.right > W + 1 || b.bottom > H + 1)
       out.push(['fuori-pagina', sel(el), `${Math.round(b.left)},${Math.round(b.top)},${Math.round(b.right)},${Math.round(b.bottom)}`]);
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      if (getComputedStyle(p).overflow === 'visible') continue;
+      const r = p.getBoundingClientRect();
+      if (b.left < r.left - 6 || b.right > r.right + 6 || b.top < r.top - 6 || b.bottom > r.bottom + 6) {
+        out.push(['overflow', sel(el), 'tagliato da ' + sel(p)]); break;
+      }
+    }
     if (getComputedStyle(el).overflow !== 'visible' && (el.scrollWidth > el.clientWidth + 6 || el.scrollHeight > el.clientHeight + 6))
       out.push(['overflow', sel(el), `${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight}`]);
     let fs = Infinity;

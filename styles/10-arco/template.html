@@ -1,0 +1,16 @@
+{% extends "_base.html" %}
+{% set fondo = e.extra.get("fondo", c[0 % c|length]) %}{% set ink = e.extra.get("inchiostro", "#2a1405") %}{% set w = e.titolo.split() %}
+{% block style %}
+body{background:{{ fondo }};color:{{ ink }}}
+.arch{position:absolute;left:150px;top:300px;width:780px;height:860px;border-radius:390px 390px 0 0;background:url("{{ foto[0] }}") 50% 30%/cover;outline:3px solid {{ ink }};outline-offset:14px}
+.titolo{position:absolute;left:40px;right:40px;top:46px;max-height:230px;overflow:hidden;text-align:center;font-family:Lora;font-style:italic;font-size:calc(var(--scala-titolo) * 128px);line-height:.95;letter-spacing:-3px;padding:0 10px 10px}
+.titolo b{font-style:normal;font-weight:700}
+.i{position:absolute;left:40px;right:40px;bottom:66px;display:flex;justify-content:center;gap:48px;font-size:27px;font-weight:700}
+.i span{font-weight:500}
+{% endblock %}
+{% block body %}
+<div class="titolo" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }} <b>{{ w[-1]|unito }}</b></div>
+<div class="arch"></div>
+<div class="i"><div data-testo>{{ e.data }} <span>· {{ e.ora }}</span></div><div data-testo>{{ e.luogo }}</div>{% if e.prezzo %}<div data-testo>{{ e.prezzo }}</div>{% endif %}</div>
+{{ logo_slot("left:50%;transform:translateX(-50%);bottom:14px", "colore", 40) }}
+{% endblock %}

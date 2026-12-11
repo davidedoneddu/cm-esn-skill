@@ -64,3 +64,6 @@ def test_hyphenated_words_do_not_break(tmp_path):
     from fill import _unito
     assert str(_unito("Park Clean-up")) == 'Park <span style="white-space:nowrap">Clean-up</span>'
     assert str(_unito("<b>x</b>")) == "&lt;b&gt;x&lt;/b&gt;"
+
+def test_lint_finds_text_clipped_by_container():
+    assert "overflow" in {d.tipo for d in lint(FIX / "tagliato.html")}

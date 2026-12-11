@@ -10,7 +10,9 @@ from render import render
 PARTY = FIX / "foto" / "pexels-6706014-party.jpg"
 CLEAN = FIX / "foto" / "pexels-7656992-cleanup.jpg"
 
-STILI = ["01-foto-piena", "02-scritta-dietro", "03-fascia-dettagli", "04-rivista", "05-tipografico"]
+STILI = ["01-foto-piena", "02-scritta-dietro", "03-fascia-dettagli", "04-rivista", "05-tipografico",
+         "06-foto-nelle-lettere", "07-collage-strappato", "08-riso", "09-giornale", "10-arco",
+         "11-data-gigante", "12-fototessera", "13-carta-imbarco"]
 
 
 @pytest.fixture(scope="session")

@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+{% set acc = c[2 % c|length] %}{% set w = e.titolo.split() %}
+{% block style %}
+body{background:#f1ede4}
+.pc{position:absolute;background-size:cover;background-position:center}
+.t1{clip-path:polygon(2% 4%,30% 0,62% 3%,100% 0,97% 35%,100% 70%,96% 100%,60% 97%,25% 100%,0 96%,3% 60%,0 30%)}
+.t2{clip-path:polygon(0 2%,40% 5%,75% 0,100% 4%,98% 50%,100% 100%,55% 96%,20% 100%,2% 97%,0 50%)}
+.a{left:-20px;top:120px;width:640px;height:760px}
+.b{left:520px;top:40px;width:560px;height:520px}
+.c{left:560px;top:560px;width:520px;height:360px}
+.strip{position:absolute;left:0;top:1065px;width:640px;height:250px;background:{{ acc }};clip-path:polygon(0 8%,30% 0,70% 6%,100% 0,97% 100%,40% 94%,0 100%)}
+.titolo{position:absolute;left:30px;right:330px;top:850px;font-family:Anton;font-size:calc(var(--scala-titolo) * 300px);line-height:.8;color:#111;letter-spacing:-6px;text-transform:uppercase}
+.titolo small{display:block;font-size:.5em;line-height:1;letter-spacing:-2px;margin-bottom:40px}
+.sm{position:absolute;right:46px;bottom:56px;text-align:right;font-size:26px;line-height:1.4;font-weight:600}
+.sm b{font-size:40px;display:block;font-weight:900}
+{% endblock %}
+{% block body %}
+{% for cls in ["t1 a", "t2 b", "t1 c"] %}{% if foto[loop.index0] is defined %}<div class="pc {{ cls }}" style="background-image:url('{{ foto[loop.index0] }}')"></div>{% endif %}{% endfor %}
+<div class="strip"></div>
+{{ logo_slot("left:46px;top:46px") }}
+<div class="titolo" data-testo data-titolo>{% if w|length > 1 %}<small>{{ w[:-1]|join(" ")|unito }}</small>{% endif %}{{ w[-1]|unito }}</div>
+<div class="sm" data-testo><b>{{ e.data }}</b>{{ e.ora }} · {{ e.luogo }}{% if e.prezzo %}<br>{{ e.prezzo }}{% endif %}</div>
+{% endblock %}

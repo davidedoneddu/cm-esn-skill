@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% set acc = c[1 % c|length] %}
+{% set ns = namespace(giorno=e.extra.get("giorno", "")) %}
+{% for t in e.data.replace(".", " ").replace("/", " ").split() %}{% if not ns.giorno and t.isdigit() %}{% set ns.giorno = t %}{% endif %}{% endfor %}
+{% block style %}
+body{background:#fff;color:#111}
+.d{position:absolute;left:30px;top:70px;font-family:'Inter Display';font-weight:900;font-size:640px;letter-spacing:-40px;line-height:1;color:{{ acc }}}
+.c{position:absolute;right:40px;top:600px;width:420px;height:420px;border-radius:50%;background:url("{{ foto[0] }}") center/cover;border:10px solid #fff}
+.m{position:absolute;left:60px;right:500px;top:720px;font-weight:900;font-size:52px;letter-spacing:-2px;line-height:1.05}
+.titolo{position:absolute;left:56px;right:500px;top:880px;max-height:330px;overflow:hidden;font-family:'Inter Display';font-weight:900;font-size:calc(var(--scala-titolo) * 118px);line-height:.92;letter-spacing:-5px;padding:0 12px 28px 0}
+.g{position:absolute;left:60px;right:300px;bottom:56px;display:flex;gap:60px;font-size:26px;font-weight:600}
+{% endblock %}
+{% block body %}
+<div class="d" data-testo data-sovrapponibile>{{ ns.giorno }}</div><div class="c"></div>
+<div class="m" data-testo>{{ e.data }} · {{ e.ora }}</div>
+<div class="titolo" data-testo data-titolo>{{ e.titolo|unito }}</div>
+<div class="g"><span data-testo>{{ e.luogo }}</span>{% if e.prezzo %}<span data-testo>{{ e.prezzo }}</span>{% endif %}</div>
+{{ logo_slot("right:60px;bottom:52px") }}
+{% endblock %}
