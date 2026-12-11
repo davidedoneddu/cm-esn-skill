@@ -18,3 +18,10 @@ def test_formati():
 
 def test_glyph_coverage():
     assert used_fonts(FIX / "semplice.html") <= {"Anton", "Inter"}
+
+def test_story_centres_post_layout(tmp_path):
+    import numpy as np
+    a = np.asarray(Image.open(render(FIX / "semplice.html", tmp_path / "s.png", "story")).convert("L")).astype(int)
+    # nella fixture il testo bianco sta a 40–160 px dall'alto: nella story deve essere centrato (≥ 285 px)
+    assert a[:250].max() < 235
+    assert a[285:1635].max() > 240

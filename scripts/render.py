@@ -30,10 +30,28 @@ async def _render(html: Path, out: Path, formato: str) -> Path:
             await pg.pdf(path=str(out), format=PDF[formato], print_background=True,
                          scale=larghezza_foglio / w,
                          margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+        elif formato == "story":
+            # il layout è 1080×1350: lo si centra su una sua copia ingrandita e sfocata
+            await pg.set_viewport_size({"width": 1080, "height": 1350})
+            tmp = Path(out).with_suffix(".post.png")
+            await pg.screenshot(path=str(tmp))
+            _story(tmp, Path(out)); tmp.unlink()
         else:
             await pg.screenshot(path=str(out))
         await b.close()
     return Path(out)
+
+
+def _story(post: Path, out: Path) -> None:
+    from PIL import Image, ImageFilter
+    p = Image.open(post).convert("RGB")
+    W, H = FORMATI["story"]
+    bg = p.resize((round(p.width * H / p.height), H))
+    x = (bg.width - W) // 2
+    bg = bg.crop((x, 0, x + W, H)).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.25)
+    bg.paste(p, (0, (H - p.height) // 2))
+    bg.save(out)
 
 
 def render(html_path: Path, out: Path, formato: str) -> Path:
