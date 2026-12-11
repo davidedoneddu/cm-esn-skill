@@ -10,7 +10,11 @@ font:                          # facoltativo: nomi delle famiglie (file .ttf/.ot
   testo: Inter
 stili: null                    # null = tutti; oppure una rosa, es. ["04-rivista", "07-collage-strappato"]
 varieta: ogni-evento           # "serie" = stesso stile ogni volta; "ogni-evento" = cambia
-drive_eventi: ID_CARTELLA_EVENTI_DRIVE   # cartella 01_EVENTI del Drive condiviso
+cartelle_foto:                 # dove la sezione tiene le foto degli eventi: una o più cartelle del Drive
+  - id: ID_CARTELLA_EVENTI_DRIVE  # es. la cartella degli eventi del Drive condiviso
+    nota: eventi per anno e semestre, foto in FOTO_VIDEO
+  # - id: ALTRO_ID                # altre cartelle: archivio vecchio, foto dei fotografi, Google Foto esportato...
+  #   nota: archivio 2022-2024
 testi_fissi:
   instagram: "@esnbicocca"
   iscrizioni: esnbicocca.it/events

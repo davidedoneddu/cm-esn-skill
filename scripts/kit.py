@@ -24,7 +24,7 @@ class Kit:
     font: dict[str, str] = field(default_factory=dict)
     stili: list[str] | None = None
     varieta: str = "ogni-evento"
-    drive_eventi: str | None = None
+    cartelle_foto: list[dict[str, str]] = field(default_factory=list)   # [{id, nota}] cartelle Drive con foto
     testi_fissi: dict[str, str] = field(default_factory=dict)
     canva: dict[str, str] = field(default_factory=dict)
     lingua: str = "en-GB"
@@ -57,7 +57,13 @@ def load_kit(path: Path | None) -> Kit:
         ignoti = [s for s in k.stili if s not in esistenti]
         if ignoti:
             raise KitError(f"stile sconosciuto nel kit: {', '.join(ignoti)} (disponibili: {', '.join(sorted(esistenti))})")
-    k.drive_eventi = d.get("drive_eventi")
+    cartelle = d.get("cartelle_foto") or ([d["drive_eventi"]] if d.get("drive_eventi") else [])
+    k.cartelle_foto = []
+    for c in cartelle:
+        c = {"id": c} if isinstance(c, str) else dict(c)
+        if not c.get("id"):
+            raise KitError(f"cartelle_foto: ogni cartella deve avere un id del Drive ({c!r})")
+        k.cartelle_foto.append({"id": str(c["id"]), "nota": str(c.get("nota", ""))})
     k.testi_fissi = d.get("testi_fissi") or {}
     k.canva = d.get("canva") or {}
     k.lingua = d.get("lingua", k.lingua)
@@ -65,8 +71,8 @@ def load_kit(path: Path | None) -> Kit:
         k.mancanti.append("kit")
     if not k.logo:
         k.mancanti.append("logo")
-    if not k.drive_eventi:
-        k.mancanti.append("drive_eventi")
+    if not k.cartelle_foto:
+        k.mancanti.append("cartelle_foto")
     if not d.get("colori"):
         k.mancanti.append("colori")
     return k

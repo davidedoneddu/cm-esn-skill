@@ -28,7 +28,7 @@ Vedi `examples/kit-esempio.yaml`, commentato riga per riga.
 | `font` (`titoli`, `testo`) | no | quelli della ricetta dello stile |
 | `stili` | no | tutti e 13; oppure una lista con i nomi delle cartelle in `styles/` |
 | `varieta` | no | `ogni-evento`; con `serie` si ripete l'ultimo stile usato |
-| `drive_eventi` | consigliato | id della cartella con gli eventi passati; senza, chiedi all'utente dove cercare |
+| `cartelle_foto` | consigliato | una o più cartelle del Drive con le foto degli eventi (`id` + `nota` facoltativa), con qualunque struttura interna; senza, la skill cerca nel Drive e propone di aggiungerle |
 | `testi_fissi` | no | handle Instagram, link iscrizioni, firme |
 | `canva` | no | tipo di evento → id del template Canva (percorso B, vedi `references/canva.md`) |
 | `lingua` | no | `en-GB` (British English) |

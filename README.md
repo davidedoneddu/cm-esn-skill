@@ -6,7 +6,7 @@ Skill per Claude che crea le locandine degli eventi delle sezioni ESN: post Inst
 
 1. Raccoglie i dati dell'evento (titolo, data, ora, luogo, prezzo).
 2. Legge il **kit della sezione** (`kit.yaml` nel Drive): logo, colori, font, stili ammessi, quanto variare tra un evento e l'altro.
-3. Cerca la **foto**: prima nel Drive della sezione (stesso evento, poi eventi simili), poi su Pexels, poi la città. Scarta le foto con nomi visibili, insegne di altri locali o alcol in primo piano, e chiede conferma del consenso per i volti riconoscibili.
+3. Cerca la **foto**: prima nelle cartelle del Drive indicate nel kit, con qualunque struttura (stesso evento, poi eventi simili), poi su Pexels, poi la città. Scarta le foto con nomi visibili, insegne di altri locali o alcol in primo piano, e chiede conferma del consenso per i volti riconoscibili.
 4. Sceglie uno dei **13 stili**, ognuno con un'impaginazione diversa: foto piena, scritta dietro le persone, fascia dettagli, rivista, tipografico, foto nelle lettere, collage strappato, stampa riso, giornale, arco, data gigante, fototessera, carta d'imbarco. In alternativa usa il **template Canva** della sezione.
 5. Crea la locandina, controlla in automatico che nessun testo esca dalla pagina o si sovrapponga, poi la riguarda con una checklist «anti-slop».
 
