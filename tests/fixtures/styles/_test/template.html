@@ -1,0 +1,10 @@
+{% extends "_base.html" %}
+{% block style %}
+.t{position:absolute;left:60px;top:200px;width:960px;font-family:Anton;font-size:calc(var(--scala-titolo) * 260px);line-height:.9;color:#fff;text-transform:uppercase}
+.d{position:absolute;left:60px;bottom:80px;font-family:Inter;font-size:36px;color:#fff}
+{% endblock %}
+{% block body %}
+<div class="t" data-testo data-titolo>{{ e.titolo }}</div>
+<div class="d" data-testo>{{ e.data }} · {{ e.ora }} · {{ e.luogo }}</div>
+{{ logo_slot("right:60px;top:60px") }}
+{% endblock %}
