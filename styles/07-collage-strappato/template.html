@@ -11,7 +11,7 @@ body{background:#f1ede4}
 .strip{position:absolute;left:0;top:1065px;width:640px;height:250px;background:{{ acc }};clip-path:polygon(0 8%,30% 0,70% 6%,100% 0,97% 100%,40% 94%,0 100%)}
 .titolo{position:absolute;left:30px;right:330px;top:850px;font-family:Anton;font-size:calc(var(--scala-titolo) * 300px);line-height:.8;color:#111;letter-spacing:-6px;text-transform:uppercase}
 .titolo small{display:block;font-size:.5em;line-height:1;letter-spacing:-2px;margin-bottom:40px}
-.sm{position:absolute;right:46px;bottom:56px;text-align:right;font-size:26px;line-height:1.4;font-weight:600}
+.sm{position:absolute;right:46px;bottom:56px;max-width:270px;text-align:right;font-size:26px;line-height:1.4;font-weight:600}
 .sm b{font-size:40px;display:block;font-weight:900}
 {% endblock %}
 {% block body %}
@@ -19,5 +19,5 @@ body{background:#f1ede4}
 <div class="strip"></div>
 {{ logo_slot("left:46px;top:46px") }}
 <div class="titolo" data-testo data-titolo>{% if w|length > 1 %}<small>{{ w[:-1]|join(" ")|unito }}</small>{% endif %}{{ w[-1]|unito }}</div>
-<div class="sm" data-testo><b>{{ e.data }}</b>{{ e.ora }} · {{ e.luogo }}{% if e.prezzo %}<br>{{ e.prezzo }}{% endif %}</div>
+<div class="sm" data-testo><b>{{ e.data }}</b>{{ e.ora|unito }} · {{ e.luogo }}{% if e.prezzo %}<br>{{ e.prezzo }}{% endif %}</div>
 {% endblock %}

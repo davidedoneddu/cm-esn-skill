@@ -23,7 +23,7 @@ body{background:{{ fondo }}}
 <div class="tk"><div class="ph"></div>
 <div class="r"><div data-testo data-titolo><small>FROM</small>{{ da }}</div><div class="to" data-testo>to</div><div style="text-align:right" data-testo data-titolo><small>TO</small>{{ a }}</div></div>
 <div class="nome" data-testo data-titolo>{{ e.titolo|unito }}</div>
-<div class="gr"><div data-testo><small>DATE</small><b>{{ e.data }}</b></div><div data-testo><small>BOARDING</small><b>{{ e.ora }}</b></div><div data-testo><small>FARE</small><b>{{ e.prezzo or "—" }}</b></div></div>
+<div class="gr"><div data-testo><small>DATE</small><b>{{ e.data }}</b></div><div data-testo><small>BOARDING</small><b>{{ e.ora|unito }}</b></div><div data-testo><small>FARE</small><b>{{ e.prezzo or "—" }}</b></div></div>
 <div class="perf"></div><div class="bc"></div>
 {{ logo_slot("right:56px;bottom:60px") }}</div>
 {% endblock %}

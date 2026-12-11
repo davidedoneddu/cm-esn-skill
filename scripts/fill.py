@@ -28,7 +28,7 @@ class Evento:
 
 def _unito(testo: str) -> markupsafe.Markup:
     """Parole con trattino tenute unite (niente «Clean- / up»); il resto è escapato."""
-    parti = [markupsafe.Markup('<span style="white-space:nowrap">{}</span>').format(p) if "-" in p
+    parti = [markupsafe.Markup('<span style="white-space:nowrap">{}</span>').format(p) if "-" in p or "–" in p
              else markupsafe.escape(p) for p in str(testo).split(" ")]
     return markupsafe.Markup(" ").join(parti)
 

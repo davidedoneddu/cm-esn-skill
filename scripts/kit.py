@@ -48,7 +48,7 @@ def load_kit(path: Path | None) -> Kit:
     k.varieta = d.get("varieta", k.varieta)
     if k.varieta not in VARIETA:
         raise KitError(f"varieta deve essere 'serie' o 'ogni-evento', non {k.varieta!r}")
-    k.logo = {n: (base / p) for n, p in (d.get("logo") or {}).items()}
+    k.logo = {n: (base / p) for n, p in (d.get("logo") or {}).items() if (base / p).exists()}
     k.font = d.get("font") or {}
     k.stili = d.get("stili")
     k.drive_eventi = d.get("drive_eventi")

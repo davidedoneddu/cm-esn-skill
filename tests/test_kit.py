@@ -52,3 +52,7 @@ def test_kit_style_whitelist(tmp_path):
 def test_whitelist_excludes_all_falls_back(tmp_path):
     k = load_kit(write(tmp_path, stili=["arco"]))
     assert scegli_stile(k, ["rivista"], tmp_path / "s.json") == ["arco"]
+
+def test_missing_logo_file_is_reported(tmp_path):
+    k = load_kit(write(tmp_path, logo={"colore": "non-esiste.png"}))
+    assert "logo" in k.mancanti and k.logo == {}

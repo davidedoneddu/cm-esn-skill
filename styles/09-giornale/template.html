@@ -1,7 +1,9 @@
 {% extends "_base.html" %}
+{% set testata = e.extra.get("testata", "The " ~ kit.sezione.split()[-1] ~ " Exchange") %}
+{% set corpo_t = [88, (2000 / testata|length)|round|int]|min %}
 {% block style %}
 body{background:#f4f1ea;color:#151515;font-family:'Crimson Text'}
-.mast{position:absolute;left:50px;right:50px;top:40px;text-align:center;font-family:'Crimson Text';font-weight:600;font-size:88px;line-height:1.1;letter-spacing:-1px;border-bottom:3px double #151515;padding-bottom:6px;white-space:nowrap}
+.mast{position:absolute;left:50px;right:50px;top:40px;text-align:center;font-family:'Crimson Text';font-weight:600;font-size:{{ corpo_t }}px;line-height:1.1;letter-spacing:-1px;border-bottom:3px double #151515;padding-bottom:6px;white-space:nowrap}
 .bar{position:absolute;left:50px;right:50px;top:160px;display:flex;justify-content:space-between;align-items:center;font-family:Inter;font-size:20px;font-weight:600;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #151515;padding:8px 0;height:44px}
 .flusso{position:absolute;left:50px;right:50px;top:222px;bottom:110px;display:flex;flex-direction:column;gap:26px}
 .h{max-height:290px;overflow:hidden;flex:none;font-family:'Crimson Text';font-weight:600;font-size:calc(var(--scala-titolo) * 92px);line-height:.95;letter-spacing:-2px;padding-bottom:8px}
@@ -15,10 +17,10 @@ body{background:#f4f1ea;color:#151515;font-family:'Crimson Text'}
 .foot span{font-weight:500}
 {% endblock %}
 {% block body %}
-<div class="mast" data-testo>{{ e.extra.get("testata", "The " ~ kit.sezione.split()[-1] ~ " Exchange") }}</div>
+<div class="mast" data-testo>{{ testata }}</div>
 <div class="bar"><span data-testo>{{ e.data }}</span>{% if e.prezzo %}<span data-testo>{{ e.prezzo }} edition</span>{% endif %}<span style="position:relative;width:160px;height:40px">{{ logo_slot("right:0;top:6px", "colore", 32) }}</span></div>
 <div class="flusso"><div class="h" data-testo data-titolo>{{ e.extra.get("titolo_giornale", e.titolo) }}</div>
 <div class="riga"><div class="fb"><div class="ph"></div>{% if e.extra.get("didascalia") %}<div class="cap" data-testo>{{ e.extra.didascalia }}</div>{% endif %}</div>
 <div class="col" data-testo>{{ e.descrizione or "" }}</div></div></div>
-<div class="foot" data-testo>{{ e.titolo|unito }}<span>{{ e.ora }} · {{ e.luogo }}</span></div>
+<div class="foot" data-testo>{{ e.titolo|unito }}<span>{{ e.ora|unito }} · {{ e.luogo }}</span></div>
 {% endblock %}

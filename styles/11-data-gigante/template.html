@@ -12,7 +12,7 @@ body{background:#fff;color:#111}
 {% endblock %}
 {% block body %}
 <div class="d" data-testo data-sovrapponibile>{{ ns.giorno }}</div><div class="c"></div>
-<div class="m" data-testo>{{ e.data }} · {{ e.ora }}</div>
+<div class="m" data-testo>{{ e.data }} · {{ e.ora|unito }}</div>
 <div class="titolo" data-testo data-titolo>{{ e.titolo|unito }}</div>
 <div class="g"><span data-testo>{{ e.luogo }}</span>{% if e.prezzo %}<span data-testo>{{ e.prezzo }}</span>{% endif %}</div>
 {{ logo_slot("right:60px;bottom:52px") }}

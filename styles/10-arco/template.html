@@ -11,6 +11,6 @@ body{background:{{ fondo }};color:{{ ink }}}
 {% block body %}
 <div class="titolo" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }} <b>{{ w[-1]|unito }}</b></div>
 <div class="arch"></div>
-<div class="i"><div data-testo>{{ e.data }} <span>· {{ e.ora }}</span></div><div data-testo>{{ e.luogo }}</div>{% if e.prezzo %}<div data-testo>{{ e.prezzo }}</div>{% endif %}</div>
+<div class="i"><div data-testo>{{ e.data }} <span>· {{ e.ora|unito }}</span></div><div data-testo>{{ e.luogo }}</div>{% if e.prezzo %}<div data-testo>{{ e.prezzo }}</div>{% endif %}</div>
 {{ logo_slot("left:50%;transform:translateX(-50%);bottom:14px", "colore", 40) }}
 {% endblock %}

@@ -14,7 +14,7 @@
 <div class="titolo" data-testo data-titolo>{{ e.titolo|unito }}<i>.</i></div>
 {% if e.descrizione %}<div class="nota" data-testo>{{ e.descrizione }}</div>{% endif %}
 {{ logo_slot("right:58px;bottom:252px", "bianco") }}
-<div class="bar"><div data-testo><small>When</small><p>{{ e.data }}<br>{{ e.ora }}</p></div>
+<div class="bar"><div data-testo><small>When</small><p>{{ e.data }}<br>{{ e.ora|unito }}</p></div>
 <div data-testo><small>Where</small><p>{{ e.luogo }}</p></div>
 <div data-testo><small>{{ "Sign up" if e.extra.get("iscrizioni") else "Price" }}</small><p>{{ e.extra.get("iscrizioni") or e.prezzo or kit.testi_fissi.get("iscrizioni", "") }}</p></div></div>
 {% endblock %}

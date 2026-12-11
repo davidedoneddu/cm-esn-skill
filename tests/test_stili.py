@@ -73,3 +73,12 @@ def test_no_banned_patterns():
     for t in (ROOT / "styles").glob("*/template.html"):
         s = t.read_text()
         assert "→" not in s and "eyebrow" not in s and "box-shadow" not in s, t
+
+
+@pytest.mark.parametrize("stile", STILI)
+def test_style_long_details_and_section_name(stile, foto_dir, tmp_path):
+    from kit import Kit
+    e = evento(foto_dir, stile)
+    e.luogo = "PlayCity Milano, Via Cristina Belgioioso"; e.prezzo = "€10 with ESNcard"
+    resto = adatta(fill(stile, e, Kit(sezione="ESN Milano-Bicocca"), tmp_path))
+    assert resto == [], resto

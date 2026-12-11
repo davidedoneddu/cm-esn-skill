@@ -11,13 +11,13 @@ background:url("{{ foto[0] }}") 50% 45%/cover;-webkit-background-clip:text;backg
 .titolo{font-family:Anton;font-size:calc(var(--scala-titolo) * 96px);line-height:1;text-transform:uppercase}
 .titolo span{color:{{ acc }}}
 .q{font-size:28px;opacity:.9;line-height:1.3}
-.i{position:absolute;right:60px;bottom:120px;text-align:right;font-size:26px;line-height:1.5}
+.i{position:absolute;right:60px;bottom:120px;max-width:300px;text-align:right;font-size:26px;line-height:1.5}
 .i b{font-size:44px;display:block;line-height:1.1}
 {% endblock %}
 {% block body %}
 <div class="k" data-testo data-sovrapponibile>{% for _ in range(righe) %}{{ parola }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
 <div class="sx"><div class="titolo" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }} <span>{{ w[-1]|unito }}</span></div>
 {% if e.descrizione %}<div class="q" data-testo>{{ e.descrizione }}</div>{% endif %}</div>
-<div class="i" data-testo><b>{{ e.data }}</b>{{ e.ora }}<br>{{ e.luogo }}{% if e.prezzo %} · {{ e.prezzo }}{% endif %}</div>
+<div class="i" data-testo><b>{{ e.data }}</b>{{ e.ora|unito }}<br>{{ e.luogo }}{% if e.prezzo %} · {{ e.prezzo }}{% endif %}</div>
 {{ logo_slot("left:62px;bottom:52px", "bianco") }}
 {% endblock %}

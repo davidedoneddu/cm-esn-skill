@@ -67,3 +67,7 @@ def test_hyphenated_words_do_not_break(tmp_path):
 
 def test_lint_finds_text_clipped_by_container():
     assert "overflow" in {d.tipo for d in lint(FIX / "tagliato.html")}
+
+def test_en_dash_ranges_do_not_break():
+    from fill import _unito
+    assert "nowrap\">10:00–13:00</span>" in str(_unito("Sat 16 Jan · 10:00–13:00"))

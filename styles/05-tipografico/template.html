@@ -14,7 +14,7 @@ body{background:#efece6;color:#111}
 <div class="ph"></div>
 <div class="parole" data-testo data-sovrapponibile>{% for p in parole %}<span class="{{ ['', 'o', '', 'a', 'o'][loop.index0] }}">{{ p }}</span>{% endfor %}</div>
 <div class="titolo" data-testo data-titolo>{{ e.titolo|unito }}</div>
-<div class="g"><div data-testo><b>{{ e.data }}</b>{{ e.ora }} · {{ e.luogo }}</div>
+<div class="g"><div data-testo><b>{{ e.data }}</b>{{ e.ora|unito }} · {{ e.luogo }}</div>
 <div data-testo>{% if e.prezzo %}<b>{{ e.prezzo }}</b>{% endif %}{{ e.extra.get("nota", "") }}</div><div></div></div>
 {{ logo_slot("right:36px;bottom:52px") }}
 {% endblock %}

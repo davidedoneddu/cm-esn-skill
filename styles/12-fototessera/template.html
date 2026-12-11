@@ -15,6 +15,6 @@ body{background:{{ fondo }};color:#fff}
 <div class="strip">{% for f in foto[:3] %}<div style="background-image:url('{{ f }}')"></div>{% endfor %}<p data-testo>{{ e.data }}</p></div>
 <div class="titolo" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }}{% if w|length > 1 %}<br>{% endif %}<span>{{ w[-1]|unito }}</span></div>
 {% if e.descrizione %}<div class="q" data-testo>{{ e.descrizione }}</div>{% endif %}
-<div class="i" data-testo><b>{{ e.data }}<br>{{ e.ora }}</b>{{ e.luogo }}{% if e.prezzo %} · {{ e.prezzo }}{% endif %}</div>
+<div class="i" data-testo><b>{{ e.data }}<br>{{ e.ora|unito }}</b>{{ e.luogo }}{% if e.prezzo %} · {{ e.prezzo }}{% endif %}</div>
 {{ logo_slot("left:566px;bottom:70px", "bianco") }}
 {% endblock %}

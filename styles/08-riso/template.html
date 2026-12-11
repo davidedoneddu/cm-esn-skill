@@ -5,7 +5,7 @@
 body{background:#f0eade}
 .ph{position:absolute;inset:0;background:url("{{ foto[0] }}") center/cover}
 .t{position:absolute;left:44px;right:44px;top:40px;font-family:'Archivo Black';font-size:calc(var(--scala-titolo) * 170px);line-height:.88;letter-spacing:-6px;color:{{ blu }};mix-blend-mode:multiply}
-.t2{position:absolute;left:44px;right:44px;bottom:250px;text-align:right;font-family:'Archivo Black';font-size:calc(var(--scala-titolo) * 170px);line-height:.88;letter-spacing:-6px;color:{{ rosa }};mix-blend-mode:multiply}
+.t2{position:absolute;left:44px;right:44px;bottom:330px;text-align:right;font-family:'Archivo Black';font-size:calc(var(--scala-titolo) * 170px);line-height:.88;letter-spacing:-6px;color:{{ rosa }};mix-blend-mode:multiply}
 .box{position:absolute;left:44px;bottom:48px;background:#f0eade;padding:22px 26px;font-size:25px;line-height:1.35;color:{{ blu }};font-weight:600;max-width:640px}
 .box b{font-family:'Archivo Black';font-weight:400;font-size:38px;display:block}
 .logo-box{position:absolute;right:44px;bottom:48px;background:#f0eade;width:220px;height:110px}
@@ -14,6 +14,6 @@ body{background:#f0eade}
 <div class="ph"></div>
 {% if w|length > 1 %}<div class="t" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }}</div>{% endif %}
 <div class="t2" data-testo data-titolo>{{ w[-1]|unito }}</div>
-<div class="box" data-testo><b>{{ e.data }} · {{ e.ora }}</b>{{ e.luogo }}{% if e.prezzo %} · {{ e.prezzo }}{% endif %}{% if e.descrizione %}<br>{{ e.descrizione }}{% endif %}</div>
+<div class="box" data-testo><b>{{ e.data }} · {{ e.ora|unito }}</b>{{ e.luogo }}{% if e.prezzo %} · {{ e.prezzo }}{% endif %}{% if e.descrizione %}<br>{{ e.descrizione }}{% endif %}</div>
 <div class="logo-box"></div>{{ logo_slot("right:64px;bottom:76px") }}
 {% endblock %}

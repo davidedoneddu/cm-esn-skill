@@ -17,6 +17,6 @@ body{background:#000}
 <div class="ph"></div><div class="dietro" data-testo data-titolo data-sovrapponibile>{{ dietro }}</div><div class="cut"></div><div class="fade"></div>
 {% if w|length > 1 %}<div class="titolo" data-testo data-titolo>{{ w[1:]|join(" ")|unito }}</div>{% endif %}
 {% if e.prezzo %}<div class="st" data-testo>{{ e.prezzo }}</div>{% endif %}
-<div class="info"><div data-testo><b>{{ e.data }} · {{ e.ora }}</b><span>{{ e.luogo }}</span></div></div>
+<div class="info"><div data-testo><b>{{ e.data }} · {{ e.ora|unito }}</b><span>{{ e.luogo }}</span></div></div>
 {{ logo_slot("right:60px;bottom:74px", "bianco") }}
 {% endblock %}

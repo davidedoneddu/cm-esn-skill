@@ -13,7 +13,7 @@ Foto piena pagina; sfumatura scura dal basso; titolo enorme in basso a sinistra 
 Titolo Anton maiuscolo; testi Inter. Fondo della sfumatura `#120f2e`; accento = secondo colore del kit (default azzurro ESN).
 
 ## Da evitare
-Soggetto nella metà bassa (finisce sotto il titolo); foto già piena di scritte (tabelloni, insegne) nella zona del titolo; volti tagliati dal ritaglio.
+Cielo o fondo chiaro in alto a destra: il logo bianco non si vede (usa `03-fascia-dettagli` o sposta il logo nell'HTML generato); Soggetto nella metà bassa (finisce sotto il titolo); foto già piena di scritte (tabelloni, insegne) nella zona del titolo; volti tagliati dal ritaglio.
 
 ## Limiti
 Titolo fino a ~35 caratteri (si riduce da solo); `extra.nota` breve (es. «2 games + shoes»).
