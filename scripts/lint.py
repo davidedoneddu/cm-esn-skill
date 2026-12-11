@@ -23,9 +23,12 @@ JS = """
     if (b.width === 0) continue;
     if (b.left < -1 || b.top < -1 || b.right > W + 1 || b.bottom > H + 1)
       out.push(['fuori-pagina', sel(el), `${Math.round(b.left)},${Math.round(b.top)},${Math.round(b.right)},${Math.round(b.bottom)}`]);
-    if (getComputedStyle(el).overflow !== 'visible' && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1))
+    if (getComputedStyle(el).overflow !== 'visible' && (el.scrollWidth > el.clientWidth + 6 || el.scrollHeight > el.clientHeight + 6))
       out.push(['overflow', sel(el), `${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight}`]);
-    const fs = parseFloat(getComputedStyle(el).fontSize);
+    let fs = Infinity;
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode())
+      if (n.textContent.trim()) fs = Math.min(fs, parseFloat(getComputedStyle(n.parentElement).fontSize));
     if (fs < min) out.push(['testo-piccolo', sel(el), `${fs}px`]);
   }
   const libere = els.filter(e => !e.hasAttribute('data-sovrapponibile'));

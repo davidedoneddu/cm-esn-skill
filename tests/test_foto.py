@@ -70,3 +70,11 @@ def test_controlla_low_res():
 
 def test_controlla_too_small_for_social():
     assert any("risoluzione" in m for m in controlla(Image.new("RGB", (600, 800)), "post"))
+
+
+def test_estendi_sopra_adds_rows_of_top_colour():
+    from foto import estendi_sopra
+    img = Image.new("RGB", (300, 400), (150, 137, 173))
+    out = estendi_sopra(img, 120)
+    assert out.size == (300, 520)
+    assert np.abs(np.asarray(out)[10, 150].astype(int) - [150, 137, 173]).sum() < 6

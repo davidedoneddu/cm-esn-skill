@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import jinja2
+import markupsafe
 
 from kit import Kit
 
@@ -25,6 +26,13 @@ class Evento:
     logo: Path | None = None                          # se None, si usa kit.logo
 
 
+def _unito(testo: str) -> markupsafe.Markup:
+    """Parole con trattino tenute unite (niente «Clean- / up»); il resto è escapato."""
+    parti = [markupsafe.Markup('<span style="white-space:nowrap">{}</span>').format(p) if "-" in p
+             else markupsafe.escape(p) for p in str(testo).split(" ")]
+    return markupsafe.Markup(" ").join(parti)
+
+
 def _copia(src: Path, out_dir: Path) -> str:
     dst = out_dir / src.name
     if src.resolve() != dst.resolve():
@@ -38,11 +46,14 @@ def fill(stile: str, evento: Evento, kit: Kit, out_dir: Path, styles_dir: Path |
     dirs = [str(p) for p in ([styles_dir] if styles_dir else []) + [STYLES]]
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(dirs), undefined=jinja2.StrictUndefined,
                              autoescape=jinja2.select_autoescape(["html"]))
+    env.filters["unito"] = _unito
     shutil.copytree(FONTS, out_dir / "fonts", dirs_exist_ok=True)
     foto = [_copia(Path(f), out_dir) for f in evento.foto]
-    logo_src = evento.logo or kit.logo.get("colore")
-    logo = _copia(Path(logo_src), out_dir) if logo_src and Path(logo_src).exists() else None
-    html = env.get_template(f"{stile}/template.html").render(e=evento, kit=kit, foto=foto, logo=logo, c=kit.colori)
+    sorgenti = dict(kit.logo)
+    if evento.logo:
+        sorgenti["colore"] = evento.logo
+    loghi = {v: _copia(Path(p), out_dir) for v, p in sorgenti.items() if Path(p).exists()}
+    html = env.get_template(f"{stile}/template.html").render(e=evento, kit=kit, foto=foto, loghi=loghi, c=kit.colori)
     out = out_dir / f"{stile}.html"
     out.write_text(html)
     return out

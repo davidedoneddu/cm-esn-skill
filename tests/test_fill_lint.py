@@ -55,3 +55,12 @@ def test_sheet(tmp_path):
         p = tmp_path / f"{i}.png"; Image.new("RGB", (1080, 1350), (i * 60, 0, 0)).save(p); ps.append(p)
     out = sheet(ps, tmp_path / "s.png", colonne=2)
     assert Image.open(out).size[0] > Image.open(out).size[1] * 0.7
+
+def test_small_text_measured_on_text_not_container():
+    ds = lint(FIX / "contenitore.html")
+    assert [d.tipo for d in ds] == ["testo-piccolo"] and ds[0].dettaglio == "12px"
+
+def test_hyphenated_words_do_not_break(tmp_path):
+    from fill import _unito
+    assert str(_unito("Park Clean-up")) == 'Park <span style="white-space:nowrap">Clean-up</span>'
+    assert str(_unito("<b>x</b>")) == "&lt;b&gt;x&lt;/b&gt;"

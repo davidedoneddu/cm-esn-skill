@@ -1,7 +1,8 @@
-{#- Base comune a tutti gli stili. Variabili: e (Evento), kit, foto (nomi file), logo (nome file o None), c (colori del kit) -#}
+{#- Base comune a tutti gli stili. Variabili: e (Evento), kit, foto (nomi file), loghi (variante → file), c (colori del kit) -#}
 {%- macro logo_slot(pos, variante="colore", altezza=72) -%}
+{%- set logo = loghi.get(variante) or loghi.get("colore") -%}
 {%- if logo -%}<img class="logo" src="{{ logo }}" alt="" style="position:absolute;{{ pos }};height:{{ altezza }}px;width:auto">
-{%- else -%}<div class="logo logo-vuoto" data-testo style="position:absolute;{{ pos }};font:600 20px Inter;letter-spacing:.5px;opacity:.85">Logo sezione</div>{%- endif -%}
+{%- else -%}<div class="logo logo-vuoto" data-testo style="position:absolute;{{ pos }};font:600 20px Inter;letter-spacing:.5px;opacity:.85;color:{{ '#fff' if variante == 'bianco' else '#111' }}">Logo sezione</div>{%- endif -%}
 {%- endmacro -%}
 <!DOCTYPE html><html lang="{{ kit.lingua[:2] }}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="fonts/fonts.css">

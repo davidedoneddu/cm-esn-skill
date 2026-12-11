@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% set acc = e.extra.get("accento", "#e4402b") %}
+{% set parole = (e.extra.get("parole") or e.titolo.replace(" ", "|")).split("|")[:5] %}
+{% block style %}
+body{background:#efece6;color:#111}
+.parole{position:absolute;left:36px;top:24px;font-family:'Inter Display';font-weight:900;font-size:calc(var(--scala-titolo) * 210px);line-height:.82;letter-spacing:-10px}
+.parole span{display:block}.parole .o{color:transparent;-webkit-text-stroke:3px #111}.parole .a{color:{{ acc }}}
+.ph{position:absolute;right:36px;top:430px;width:470px;height:590px;background:url("{{ foto[0] }}") 60% 40%/cover}
+.titolo{position:absolute;left:40px;right:560px;bottom:190px;font-weight:800;font-size:calc(var(--scala-titolo) * 72px);letter-spacing:-3px;line-height:.95}
+.g{position:absolute;left:40px;right:36px;bottom:40px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;border-top:3px solid #111;padding-top:18px;font-size:22px;line-height:1.35}
+.g b{display:block;font-size:30px;font-weight:800;letter-spacing:-.5px}
+{% endblock %}
+{% block body %}
+<div class="ph"></div>
+<div class="parole" data-testo data-sovrapponibile>{% for p in parole %}<span class="{{ ['', 'o', '', 'a', 'o'][loop.index0] }}">{{ p }}</span>{% endfor %}</div>
+<div class="titolo" data-testo data-titolo>{{ e.titolo|unito }}</div>
+<div class="g"><div data-testo><b>{{ e.data }}</b>{{ e.ora }} · {{ e.luogo }}</div>
+<div data-testo>{% if e.prezzo %}<b>{{ e.prezzo }}</b>{% endif %}{{ e.extra.get("nota", "") }}</div><div></div></div>
+{{ logo_slot("right:36px;bottom:52px") }}
+{% endblock %}

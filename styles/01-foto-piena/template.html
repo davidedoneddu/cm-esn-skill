@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% set acc = c[1 % c|length] %}{% set w = e.titolo.split() %}
+{% block style %}
+body{background:#120f2e}
+.ph{position:absolute;inset:0;background:url("{{ foto[0] }}") center/cover}
+.fade{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(transparent,rgba(18,15,46,.88) 45%,#120f2e 75%)}
+.titolo{position:absolute;left:52px;right:52px;bottom:250px;font-family:Anton;font-size:calc(var(--scala-titolo) * 230px);line-height:.88;color:#fff;letter-spacing:-2px;text-transform:uppercase}
+.titolo span{color:{{ acc }}}
+.info{position:absolute;left:58px;right:58px;bottom:70px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;border-top:2px solid rgba(255,255,255,.25);padding-top:30px}
+.info b{display:block;font-size:40px;font-weight:800;margin-bottom:6px}
+.info span{font-size:27px;opacity:.85}
+.dx{text-align:right}.dx b{color:{{ acc }}}
+{% endblock %}
+{% block body %}
+<div class="ph"></div><div class="fade"></div>
+{{ logo_slot("top:48px;right:52px", "bianco") }}
+<div class="titolo" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }}{% if w|length > 1 %}<br>{% endif %}<span>{{ w[-1]|unito }}</span></div>
+<div class="info"><div data-testo><b>{{ e.data }} · {{ e.ora }}</b><span>{{ e.luogo }}</span></div>
+{% if e.prezzo %}<div class="dx" data-testo><b>{{ e.prezzo }}</b><span>{{ e.extra.get("nota", "") }}</span></div>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "_base.html" %}
+{% set acc = e.extra.get("accento", c[2 % c|length]) %}{% set fondo = e.extra.get("fondo", "#3a0710") %}
+{% set w = e.titolo.split() %}{% set dietro = w[0]|upper %}
+{% set corpo = [400, (1000 / (dietro|length * 0.44))|round|int]|min %}
+{% block style %}
+body{background:#000}
+.ph,.cut{position:absolute;left:0;top:0;width:1080px;height:1580px;background:url("{{ foto[0] }}") top/100% auto no-repeat}
+.cut{background-image:url("{{ foto[1] }}");-webkit-mask-image:linear-gradient(#000 0 45%,transparent 52%)}
+.dietro{position:absolute;top:60px;left:0;width:100%;text-align:center;font-family:Anton;font-size:calc(var(--scala-titolo) * {{ corpo }}px);line-height:1;color:{{ acc }};letter-spacing:-4px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(transparent,{{ fondo }} 62%)}
+.titolo{position:absolute;left:60px;right:300px;bottom:210px;font-family:Anton;font-size:calc(var(--scala-titolo) * 150px);line-height:.9;color:#fff;text-transform:uppercase}
+.info{position:absolute;left:60px;right:60px;bottom:70px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff}
+.info b{display:block;font-size:38px;font-weight:800}.info span{font-size:27px;opacity:.85}
+.st{position:absolute;right:70px;bottom:300px;width:190px;height:190px;border-radius:50%;background:#fff;color:{{ acc }};transform:rotate(-12deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:30px;line-height:1.05;padding:18px}
+{% endblock %}
+{% block body %}
+<div class="ph"></div><div class="dietro" data-testo data-titolo data-sovrapponibile>{{ dietro }}</div><div class="cut"></div><div class="fade"></div>
+{% if w|length > 1 %}<div class="titolo" data-testo data-titolo>{{ w[1:]|join(" ")|unito }}</div>{% endif %}
+{% if e.prezzo %}<div class="st" data-testo>{{ e.prezzo }}</div>{% endif %}
+<div class="info"><div data-testo><b>{{ e.data }} · {{ e.ora }}</b><span>{{ e.luogo }}</span></div></div>
+{{ logo_slot("right:60px;bottom:74px", "bianco") }}
+{% endblock %}

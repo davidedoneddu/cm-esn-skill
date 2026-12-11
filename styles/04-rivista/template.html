@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% set w = e.titolo.split() %}
+{% block style %}
+body{background:#000;color:#fff}
+.ph{position:absolute;left:0;right:0;top:300px;height:1350px;background:url("{{ foto[0] }}") center top/cover;filter:saturate(.85) contrast(1.05)}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,#000 22%,transparent 40%,transparent 62%,rgba(0,0,0,.8))}
+.titolo{position:absolute;left:50px;right:160px;top:40px;max-height:350px;overflow:hidden;padding:0 40px 20px 0;font-family:'Crimson Text';font-style:italic;font-size:calc(var(--scala-titolo) * 178px);line-height:.82;letter-spacing:-4px}
+.titolo b{font-style:normal;font-weight:600}
+.sx{position:absolute;left:56px;bottom:60px;width:470px;font-size:24px;line-height:1.45}
+.sx strong{display:block;font-family:'Crimson Text';font-style:italic;font-weight:400;font-size:44px;line-height:1.05;margin-bottom:14px}
+.dx{position:absolute;right:56px;bottom:60px;text-align:right;font-size:24px;line-height:1.45}
+.dx b{font-size:34px;display:block}
+{% endblock %}
+{% block body %}
+<div class="ph"></div><div class="sh"></div>
+<div class="titolo" data-testo data-titolo>{{ w[:-1]|join(" ")|unito }}{% if w|length > 1 %}<br>{% endif %}<b>{{ w[-1]|unito }}</b></div>
+{{ logo_slot("top:56px;right:56px", "bianco") }}
+<div class="sx" data-testo>{% if e.extra.get("citazione") %}<strong>“{{ e.extra.citazione }}”</strong>{% endif %}{{ e.descrizione or "" }}</div>
+<div class="dx" data-testo><b>{{ e.data }}</b>{{ e.ora }} · {{ e.luogo }}{% if e.prezzo %}<br>{{ e.prezzo }}{% endif %}</div>
+{% endblock %}

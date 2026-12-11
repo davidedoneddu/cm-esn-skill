@@ -73,6 +73,18 @@ def scontorna(img: Image.Image) -> Image.Image:
     return Image.fromarray(np.dstack([rgb, m]), "RGBA")
 
 
+def estendi_sopra(img: Image.Image, px: int, fondo: int = 60) -> Image.Image:
+    """Aggiunge `px` righe sopra la foto col colore medio delle prime righe, con sfumatura di `fondo` righe."""
+    a = np.asarray(img.convert("RGB"))
+    top = a[:40].reshape(-1, 3).mean(0)
+    ext = np.empty((px, a.shape[1], 3), np.uint8); ext[:] = top.astype(np.uint8)
+    b = a.copy()
+    for i in range(min(fondo, a.shape[0])):
+        t = i / fondo
+        b[i] = (a[i] * t + top * (1 - t)).astype(np.uint8)
+    return Image.fromarray(np.vstack([ext, b]))
+
+
 def controlla(img: Image.Image, formato: str) -> list[str]:
     """Avvisi in italiano sulla foto per il formato richiesto."""
     avvisi = []

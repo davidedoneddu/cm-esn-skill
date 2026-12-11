@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% set ink = e.extra.get("inchiostro", "#173a2a") %}{% set acc = c[3 % c|length] %}
+{% block style %}
+.ph{position:absolute;inset:0;background:url("{{ foto[0] }}") center 70%/cover}
+.titolo{position:absolute;left:58px;right:58px;top:60px;max-height:320px;overflow:hidden;padding-bottom:12px;font-family:'Archivo Black';font-size:calc(var(--scala-titolo) * 140px);line-height:.95;color:{{ ink }};letter-spacing:-3px}
+.titolo i{font-style:normal;color:{{ acc }}}
+.bar{position:absolute;left:0;right:0;bottom:0;height:230px;background:{{ ink }};color:#fff;display:grid;grid-template-columns:1fr 1fr 1.2fr;padding:46px 58px;gap:30px}
+.bar small{display:block;font-size:21px;color:#fff;opacity:.7;margin-bottom:8px;font-weight:600}
+.bar p{font-size:32px;font-weight:700;line-height:1.15}
+.nota{position:absolute;left:58px;right:330px;bottom:252px;color:#fff;font-size:25px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+{% endblock %}
+{% block body %}
+<div class="ph"></div>
+<div class="titolo" data-testo data-titolo>{{ e.titolo|unito }}<i>.</i></div>
+{% if e.descrizione %}<div class="nota" data-testo>{{ e.descrizione }}</div>{% endif %}
+{{ logo_slot("right:58px;bottom:252px", "bianco") }}
+<div class="bar"><div data-testo><small>When</small><p>{{ e.data }}<br>{{ e.ora }}</p></div>
+<div data-testo><small>Where</small><p>{{ e.luogo }}</p></div>
+<div data-testo><small>{{ "Sign up" if e.extra.get("iscrizioni") else "Price" }}</small><p>{{ e.extra.get("iscrizioni") or e.prezzo or kit.testi_fissi.get("iscrizioni", "") }}</p></div></div>
+{% endblock %}
