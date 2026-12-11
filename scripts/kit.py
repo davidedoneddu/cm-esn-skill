@@ -8,6 +8,7 @@ import yaml
 
 ESN = ["#f47b20", "#00aeef", "#ec008c", "#7ac143", "#2e3192"]
 VARIETA = {"serie", "ogni-evento"}
+STYLES = Path(__file__).resolve().parents[1] / "styles"
 RECENTI = 3  # quanti stili recenti evitare con varieta "ogni-evento"
 
 
@@ -51,6 +52,11 @@ def load_kit(path: Path | None) -> Kit:
     k.logo = {n: (base / p) for n, p in (d.get("logo") or {}).items() if (base / p).exists()}
     k.font = d.get("font") or {}
     k.stili = d.get("stili")
+    if k.stili:
+        esistenti = {p.name for p in STYLES.glob("[0-9][0-9]-*")}
+        ignoti = [s for s in k.stili if s not in esistenti]
+        if ignoti:
+            raise KitError(f"stile sconosciuto nel kit: {', '.join(ignoti)} (disponibili: {', '.join(sorted(esistenti))})")
     k.drive_eventi = d.get("drive_eventi")
     k.testi_fissi = d.get("testi_fissi") or {}
     k.canva = d.get("canva") or {}

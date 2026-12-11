@@ -71,3 +71,12 @@ def test_lint_finds_text_clipped_by_container():
 def test_en_dash_ranges_do_not_break():
     from fill import _unito
     assert "nowrap\">10:00–13:00</span>" in str(_unito("Sat 16 Jan · 10:00–13:00"))
+
+def test_same_named_photos_do_not_collide(tmp_path):
+    a = tmp_path / "a"; b = tmp_path / "b"; a.mkdir(); b.mkdir()
+    Image.new("RGB", (10, 10), (255, 0, 0)).save(a / "IMG 1 & Co's.jpg")
+    Image.new("RGB", (10, 10), (0, 0, 255)).save(b / "IMG 1 & Co's.jpg")
+    h = fill("_test", evento(foto=[a / "IMG 1 & Co's.jpg", b / "IMG 1 & Co's.jpg"]), KIT, tmp_path / "out", styles_dir=STY)
+    files = sorted(p.name for p in (tmp_path / "out").glob("foto*.jpg"))
+    assert files == ["foto0.jpg", "foto1.jpg"]
+    assert Image.open(tmp_path / "out" / "foto1.jpg").getpixel((5, 5))[2] > 200

@@ -46,13 +46,17 @@ def test_serie_keeps_last_style(tmp_path):
     assert scegli_stile(k, ["rivista", "svizzero"], s)[0] == "svizzero"
 
 def test_kit_style_whitelist(tmp_path):
-    k = load_kit(write(tmp_path, stili=["svizzero"]))
-    assert scegli_stile(k, ["rivista", "svizzero"], tmp_path / "s.json") == ["svizzero"]
+    k = load_kit(write(tmp_path, stili=["05-tipografico"]))
+    assert scegli_stile(k, ["04-rivista", "05-tipografico"], tmp_path / "s.json") == ["05-tipografico"]
 
 def test_whitelist_excludes_all_falls_back(tmp_path):
-    k = load_kit(write(tmp_path, stili=["arco"]))
-    assert scegli_stile(k, ["rivista"], tmp_path / "s.json") == ["arco"]
+    k = load_kit(write(tmp_path, stili=["10-arco"]))
+    assert scegli_stile(k, ["04-rivista"], tmp_path / "s.json") == ["10-arco"]
 
 def test_missing_logo_file_is_reported(tmp_path):
     k = load_kit(write(tmp_path, logo={"colore": "non-esiste.png"}))
     assert "logo" in k.mancanti and k.logo == {}
+
+def test_unknown_style_in_kit_rejected(tmp_path):
+    with pytest.raises(KitError, match="stile"):
+        load_kit(write(tmp_path, stili=["04-rivsta"]))

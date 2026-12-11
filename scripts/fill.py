@@ -33,11 +33,12 @@ def _unito(testo: str) -> markupsafe.Markup:
     return markupsafe.Markup(" ").join(parti)
 
 
-def _copia(src: Path, out_dir: Path) -> str:
-    dst = out_dir / src.name
+def _copia(src: Path, out_dir: Path, nome: str) -> str:
+    """Copia con un nome sicuro (niente collisioni né caratteri che rompono il CSS)."""
+    dst = out_dir / f"{nome}{src.suffix.lower()}"
     if src.resolve() != dst.resolve():
         shutil.copyfile(src, dst)
-    return src.name
+    return dst.name
 
 
 def fill(stile: str, evento: Evento, kit: Kit, out_dir: Path, styles_dir: Path | None = None) -> Path:
@@ -48,11 +49,11 @@ def fill(stile: str, evento: Evento, kit: Kit, out_dir: Path, styles_dir: Path |
                              autoescape=jinja2.select_autoescape(["html"]))
     env.filters["unito"] = _unito
     shutil.copytree(FONTS, out_dir / "fonts", dirs_exist_ok=True)
-    foto = [_copia(Path(f), out_dir) for f in evento.foto]
+    foto = [_copia(Path(f), out_dir, f"foto{i}") for i, f in enumerate(evento.foto)]
     sorgenti = dict(kit.logo)
     if evento.logo:
         sorgenti["colore"] = evento.logo
-    loghi = {v: _copia(Path(p), out_dir) for v, p in sorgenti.items() if Path(p).exists()}
+    loghi = {v: _copia(Path(p), out_dir, f"logo-{v}") for v, p in sorgenti.items() if Path(p).exists()}
     html = env.get_template(f"{stile}/template.html").render(e=evento, kit=kit, foto=foto, loghi=loghi, c=kit.colori)
     out = out_dir / f"{stile}.html"
     out.write_text(html)
